@@ -1,0 +1,11 @@
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sheet.getLastRow() === 0) sheet.appendRow(['시간', '학번', '이름', '퀴즈점수', '알게된점', '결과']);
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([new Date(), data.studentId, data.studentName, data.quizScore, data.insight, data.results]);
+    return ContentService.createTextOutput(JSON.stringify({"result":"success"})).setMimeType(ContentService.MimeType.JSON);
+  } catch(error) {
+    return ContentService.createTextOutput(JSON.stringify({"result":"error", "error": error.message})).setMimeType(ContentService.MimeType.JSON);
+  }
+}
